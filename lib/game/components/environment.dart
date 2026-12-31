@@ -49,7 +49,7 @@ class Environment extends CampusArt {
         canvas.translate(400, 0);
         canvas.scale(-1, 1);
       }
-      for (double y = -380 + side * 110 + (shift * .8) % 320;
+      for (double y = -380 + (side * 110 + shift) % 320;
           y < h + 100;
           y += 320) {
         box(canvas, -8, y + 10, 63, 146, const Color(0xff418a76), 5);
