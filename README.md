@@ -8,7 +8,7 @@ Sharif Rush is an offline Android endless runner built with Flutter and Flame. R
   <a href="docs/Sharif-Rush.mp4"><img src="docs/result.png" width="29%" alt="Game over with a new best score of 690"></a>
 </p>
 
-**[Watch the gameplay demo (MP4, 26 seconds)](docs/Sharif-Rush.mp4)** · [Technical report in Persian (PDF)](docs/Sharif-Rush-Report.pdf)
+**[Download the Android APK](https://github.com/M-H-Boroumandnia/sharif-rush/releases/download/v0.1.0/app-release.apk)** · [Watch the gameplay demo (MP4, 26 seconds)](docs/Sharif-Rush.mp4) · [Technical report in Persian (PDF)](docs/Sharif-Rush-Report.pdf)
 
 ## How to play
 
