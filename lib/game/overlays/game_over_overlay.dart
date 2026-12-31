@@ -13,7 +13,7 @@ class GameOverOverlay extends StatelessWidget {
   final VoidCallback restart, menu;
 
   @override
-  Widget build(BuildContext context) => GamePanel(children: [
+  Widget build(BuildContext context) => GamePanel(compact: true, children: [
         Text('Game over', style: Theme.of(context).textTheme.headlineLarge),
         Text('Score  $score'),
         Text('Best  $best'),

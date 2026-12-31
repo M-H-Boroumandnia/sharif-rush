@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import '../components/environment.dart';
 
 class GamePanel extends StatelessWidget {
-  const GamePanel({super.key, required this.children});
+  const GamePanel({super.key, required this.children, this.compact = false});
+  static const menuConstraints = BoxConstraints(maxWidth: 380);
+  static const menuMargin = EdgeInsets.all(12);
+  final bool compact;
   final List<Widget> children;
 
   @override
@@ -11,8 +14,9 @@ class GamePanel extends StatelessWidget {
         child: Center(
             child: SingleChildScrollView(
                 child: Container(
-          constraints: const BoxConstraints(maxWidth: 320),
-          margin: const EdgeInsets.all(22),
+          constraints:
+              compact ? const BoxConstraints(maxWidth: 320) : menuConstraints,
+          margin: compact ? const EdgeInsets.all(22) : menuMargin,
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
               color: ink,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../game/components/environment.dart';
+import '../../game/overlays/pause_overlay.dart';
 import '../../models/character_model.dart';
 import '../../models/player_profile.dart';
 import '../../services/local_storage.dart';
@@ -56,8 +57,8 @@ class _CharacterShopState extends State<CharacterShop>
         child: Center(
             child: SingleChildScrollView(
                 child: Container(
-          constraints: const BoxConstraints(maxWidth: 380),
-          margin: const EdgeInsets.all(12),
+          constraints: GamePanel.menuConstraints,
+          margin: GamePanel.menuMargin,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
               color: ink,

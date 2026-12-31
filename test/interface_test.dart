@@ -30,6 +30,27 @@ void main() {
         await settle();
       }
 
+      double panelWidth(String label) {
+        final panel = find.ancestor(
+            of: find.text(label),
+            matching: find.byWidgetPredicate((w) =>
+                w is Container &&
+                w.decoration is BoxDecoration &&
+                (w.decoration as BoxDecoration).border != null));
+        return tester
+            .getSize(find
+                .descendant(of: panel, matching: find.byType(DecoratedBox))
+                .first)
+            .width;
+      }
+
+      await settle();
+      final startWidth = panelWidth('Start');
+      await press('Character shop');
+      final shopWidth = panelWidth('Shop');
+      expect(startWidth, shopWidth);
+      expect(shopWidth, (size.width - 24).clamp(0, 380));
+      await tester.tap(find.byTooltip('Main menu'));
       await settle();
       await press('Start');
       expect(find.byIcon(Icons.favorite), findsNWidgets(3));
@@ -37,6 +58,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await settle();
       expect(find.text('Paused'), findsOneWidget);
+      expect(panelWidth('Paused'), shopWidth);
       await press('Resume');
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
