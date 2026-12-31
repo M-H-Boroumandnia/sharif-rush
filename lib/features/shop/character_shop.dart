@@ -18,6 +18,7 @@ class CharacterShop extends StatefulWidget {
 class _CharacterShopState extends State<CharacterShop>
     with SingleTickerProviderStateMixin {
   late PlayerProfile profile = widget.storage.read();
+  static const cardMargin = 5.0;
   final scroll = ScrollController(keepScrollOffset: false);
   Role role = Role.runner;
   bool saving = false;
@@ -78,6 +79,7 @@ class _CharacterShopState extends State<CharacterShop>
                             fontSize: 19,
                             fontWeight: FontWeight.bold)),
                   ]))),
+          const SizedBox(width: 12),
         ]),
         Row(children: [
           for (final tab in Role.values)
@@ -89,28 +91,17 @@ class _CharacterShopState extends State<CharacterShop>
                       backgroundColor:
                           role == tab ? gold : const Color(0xff263e60),
                       foregroundColor: role == tab ? ink : cream),
-                  onPressed: () => setState(() => role = tab),
+                  onPressed: () {
+                    if (role == tab) return;
+                    scroll.jumpTo(0);
+                    setState(() => role = tab);
+                  },
                   child: Text(tab == Role.runner ? 'Runner' : 'Chaser',
                       style: const TextStyle(fontWeight: FontWeight.bold))),
             ))
         ]),
         const SizedBox(height: 8),
-        Expanded(
-            child: RawScrollbar(
-                key: ValueKey(role),
-                controller: scroll,
-                thickness: 4,
-                radius: const Radius.circular(2),
-                thumbColor: const Color(0xff91acc1),
-                crossAxisMargin: 1,
-                child: ListView(
-                    controller: scroll,
-                    padding: const EdgeInsets.only(right: 10),
-                    children: [
-                      for (final character
-                          in Character.values.where((c) => c.role == role))
-                        _row(character),
-                    ]))),
+        Expanded(child: _roster(context)),
         const SizedBox(height: 8),
         Text(
             failed
@@ -120,13 +111,55 @@ class _CharacterShopState extends State<CharacterShop>
             style: const TextStyle(color: Color(0xffcadaed), fontSize: 13)),
       ]);
 
+  Widget _roster(BuildContext context) {
+    final list = ListView(
+      physics: const ClampingScrollPhysics(),
+      controller: scroll,
+      padding: const EdgeInsets.only(right: 10),
+      children: [
+        for (final character in Character.values.where((c) => c.role == role))
+          _row(character),
+      ],
+    );
+    return RawScrollbar(
+      controller: scroll,
+      thickness: 4,
+      radius: const Radius.circular(2),
+      thumbColor: const Color(0xff91acc1),
+      crossAxisMargin: 1,
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context)
+            .copyWith(overscroll: false, scrollbars: false),
+        child: AnimatedBuilder(
+          animation: scroll,
+          child: list,
+          builder: (_, child) {
+            final offset = scroll.hasClients ? scroll.offset : 0.0;
+            final fade = (offset / cardMargin).clamp(0.0, 1.0);
+            return ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (bounds) => LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.white.withOpacity(1 - fade),
+                        Colors.white
+                      ],
+                    ).createShader(Rect.fromLTWH(0, 0, bounds.width, 22)),
+                child: child);
+          },
+        ),
+      ),
+    );
+  }
+
   Widget _row(Character character) {
     final selected = profile.selected(character);
     final owned = profile.owns(character);
     final shortfall = character.price - profile.coins;
     final enabled = !saving && !selected && (owned || shortfall <= 0);
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
+      margin: const EdgeInsets.symmetric(vertical: cardMargin),
       padding: const EdgeInsets.fromLTRB(5, 8, 10, 8),
       decoration: BoxDecoration(
           color: selected ? const Color(0xff294e53) : const Color(0xff253d5f),
@@ -151,6 +184,13 @@ class _CharacterShopState extends State<CharacterShop>
                       fontWeight: FontWeight.bold,
                       fontSize: 17,
                       color: cream))),
+          if (character.role == Role.runner ||
+              character == Character.industrial ||
+              character == Character.energy)
+            const FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text('Engineering',
+                    style: TextStyle(fontSize: 13, color: Color(0xffcadaed)))),
           const SizedBox(height: 5),
           if (owned)
             Text(selected ? 'Selected' : 'Owned',

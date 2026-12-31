@@ -5,8 +5,8 @@ class PlayerProfile {
       {this.bestScore = 0,
       this.score = 0,
       this.coins = 0,
-      this.runner = Character.student,
-      this.chaser = Character.guard,
+      this.runner = Character.computer,
+      this.chaser = Character.physics,
       this.purchased = const {}});
 
   final int bestScore, score;

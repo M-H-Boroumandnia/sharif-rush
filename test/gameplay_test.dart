@@ -196,6 +196,9 @@ void main() {
     final immunity = game.collision.immunity;
     final depths = game.objects.map((e) => e.depth).toList();
     await tick(110);
+    expect(find.text('Paused'), findsOneWidget);
+    expect(find.text('+25'), findsOneWidget);
+    expect(find.text('${game.score.score}'), findsWidgets);
     expect(game.difficulty.distance, distance);
     expect(game.collision.immunity, immunity);
     expect(game.objects.map((e) => e.depth), depths);

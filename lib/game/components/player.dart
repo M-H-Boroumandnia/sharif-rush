@@ -5,7 +5,7 @@ import '../../models/character_model.dart';
 import '../../features/characters/character_art.dart';
 
 class Player extends Person {
-  Player([Character look = Character.student]) : super(0, .68, look);
+  Player([Character look = Character.computer]) : super(0, .68, look);
 
   int target = 0;
   double immunity = 0;

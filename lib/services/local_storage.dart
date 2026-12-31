@@ -16,9 +16,11 @@ class LocalStorage {
     final data = jsonDecode(raw) as Map<String, dynamic>;
     final ids = data['purchased'] as List? ?? const [];
     final purchased =
-        Character.values.where((c) => ids.contains(c.name)).toSet();
+        Character.values.where((c) => ids.contains(c.storageId)).toSet();
     Character restore(Character fallback) => purchased.firstWhere(
-          (c) => c.role == fallback.role && c.name == data[fallback.role.name],
+          (c) =>
+              c.role == fallback.role &&
+              c.storageId == data[fallback.role.name],
           orElse: () => fallback,
         );
     return PlayerProfile(
@@ -26,8 +28,8 @@ class LocalStorage {
         bestScore: data['bestScore'] as int,
         coins: data['coins'] as int,
         purchased: Set.unmodifiable(purchased),
-        runner: restore(Character.student),
-        chaser: restore(Character.guard));
+        runner: restore(Character.computer),
+        chaser: restore(Character.physics));
   }
 
   Future<bool> save(PlayerProfile profile) => preferences.setString(
@@ -36,9 +38,9 @@ class LocalStorage {
           'score': profile.score,
           'bestScore': profile.bestScore,
           'coins': profile.coins,
-          'runner': profile.runner.name,
-          'chaser': profile.chaser.name,
-          'purchased': profile.purchased.map((c) => c.name).toList()
+          'runner': profile.runner.storageId,
+          'chaser': profile.chaser.storageId,
+          'purchased': profile.purchased.map((c) => c.storageId).toList()
         }),
       );
 }

@@ -24,9 +24,20 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.byIcon(Icons.storefront_rounded), findsOneWidget);
-    for (final c in [Character.graduate, Character.dean]) {
+    final header = tester.getRect(find.byKey(const ValueKey('menuContent')));
+    final back = tester.getRect(find.byIcon(Icons.arrow_back_rounded));
+    final coins = tester.getRect(find.text(' 620'));
+    expect(back.left - header.left, closeTo(header.right - coins.right, 1));
+    expect(find.byType(StretchingOverscrollIndicator), findsNothing);
+    final listView = tester.widget<ListView>(find.byType(ListView));
+    expect(listView.physics, isA<ClampingScrollPhysics>());
+    await tester.fling(find.byType(ListView), const Offset(0, 300), 3500);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(listView.controller!.offset, 0);
+    for (final c in [Character.aerospace, Character.energy]) {
       await tester.tap(find.text(c.role == Role.runner ? 'Runner' : 'Chaser'));
       await tester.pump();
+      expect(listView.controller!.offset, 0);
       final button = find.byKey(ValueKey(c));
       await tester.scrollUntilVisible(button, 150,
           scrollable: find.byType(Scrollable));
@@ -80,23 +91,23 @@ void main() {
       await tester.pumpWidget(GameApp(storage: storage));
       await wait();
       await press(find.text('Character shop'));
-      expect(tester.widget<TextButton>(action(Character.engineer)).onPressed,
-          isNull);
-      await press(action(Character.engineer));
+      expect(
+          tester.widget<TextButton>(action(Character.civil)).onPressed, isNull);
+      await press(action(Character.civil));
       expect(storage.read().coins, 50);
-      await tester.tap(action(Character.athlete));
-      await tester.tap(action(Character.athlete));
+      await tester.tap(action(Character.mechanical));
+      await tester.tap(action(Character.mechanical));
       await wait();
       expect(storage.read().coins, 25);
-      expect(storage.read().runner, Character.athlete);
-      await press(action(Character.student));
-      await press(action(Character.athlete));
+      expect(storage.read().runner, Character.mechanical);
+      await press(action(Character.computer));
+      await press(action(Character.mechanical));
       expect(storage.read().coins, 25);
       await press(find.text('Chaser'));
-      await press(action(Character.professor));
+      await press(action(Character.mathematics));
       expect(storage.read().coins, 0);
-      expect(storage.read().runner, Character.athlete);
-      expect(storage.read().chaser, Character.professor);
+      expect(storage.read().runner, Character.mechanical);
+      expect(storage.read().chaser, Character.mathematics);
       await tester.binding.handlePopRoute();
       await wait();
       final previews = tester
@@ -104,26 +115,26 @@ void main() {
           .map((w) => w.painter)
           .whereType<CharacterArt>();
       expect(previews.map((p) => p.look),
-          [Character.athlete, Character.professor]);
+          [Character.mechanical, Character.mathematics]);
       await tester.pumpWidget(const SizedBox());
       await prefs.reload();
       await tester.pumpWidget(GameApp(storage: LocalStorage(prefs)));
       await wait();
       await press(find.text('Character shop'));
       await press(find.text('Chaser'));
-      await press(action(Character.guard));
-      await press(action(Character.professor));
+      await press(action(Character.physics));
+      await press(action(Character.mathematics));
       expect(storage.read().coins, 0);
       await press(find.byTooltip('Main menu'));
       await press(find.text('Start'));
-      expect(game().player.look, Character.athlete);
-      expect(game().chaser.look, Character.professor);
+      expect(game().player.look, Character.mechanical);
+      expect(game().chaser.look, Character.mathematics);
       for (int i = 0; i < 60; i++) {
         await tester.pump(const Duration(milliseconds: 20));
       }
       expect(storage.read().coins, 10);
       expect(storage.read().bestScore, 500);
-      expect(storage.read().owns(Character.professor), isTrue);
+      expect(storage.read().owns(Character.mathematics), isTrue);
       await tester.pumpWidget(const SizedBox());
     });
   }
