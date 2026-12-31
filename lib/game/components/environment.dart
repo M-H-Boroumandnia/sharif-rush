@@ -27,16 +27,18 @@ abstract class CampusArt extends Component {
 }
 
 class Environment extends CampusArt {
+  double distance = 0;
   @override
   void render(Canvas canvas) {
     final h = viewport.y * 400 / viewport.x;
+    final shift = distance * h;
     canvas.save();
     canvas.scale(viewport.x / 400);
     box(canvas, 0, 0, 400, h, const Color(0xff73c99a));
     box(canvas, 58, 0, 284, h, const Color(0xff519a80));
     box(canvas, 64, 0, 272, h, cream);
     box(canvas, 71, 0, 258, h, const Color(0xff425979));
-    for (double y = -24; y < h; y += 54) {
+    for (double y = shift % 54 - 54; y < h; y += 54) {
       for (final x in [157.0, 243.0]) {
         box(canvas, x - 1.5, y, 3, 24, const Color(0xff91acc1), 2);
       }
@@ -47,7 +49,9 @@ class Environment extends CampusArt {
         canvas.translate(400, 0);
         canvas.scale(-1, 1);
       }
-      for (double y = -60 + side * 110; y < h + 100; y += 320) {
+      for (double y = -380 + side * 110 + (shift * .8) % 320;
+          y < h + 100;
+          y += 320) {
         box(canvas, -8, y + 10, 63, 146, const Color(0xff418a76), 5);
         box(canvas, -12, y, 63, 142, const Color(0xffae5848), 4);
         box(canvas, -12, y, 63, 125, cream, 4);
@@ -70,7 +74,11 @@ class Environment extends CampusArt {
       }
       canvas.restore();
     }
-    final y = h * .205;
+    final y = (h * .205 + shift + 62) % (h * 3) - 62;
+    if (y > h + 25) {
+      canvas.restore();
+      return;
+    }
     for (final x in [53.0, 325.0]) {
       box(canvas, x, y, 22, 57, ink, 3);
       box(canvas, x + 3, y, 16, 49, cream, 2);
