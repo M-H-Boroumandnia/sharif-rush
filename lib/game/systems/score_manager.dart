@@ -17,6 +17,7 @@ class ScoreManager {
   }
 
   PlayerProfile get profile => initial.withTotals(
+        score: score,
         bestScore: max(initial.bestScore, score),
         coins: initial.coins + coins,
       );

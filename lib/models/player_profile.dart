@@ -3,12 +3,13 @@ import 'character_model.dart';
 class PlayerProfile {
   const PlayerProfile(
       {this.bestScore = 0,
+      this.score = 0,
       this.coins = 0,
       this.runner = Character.student,
       this.chaser = Character.guard,
       this.purchased = const {}});
 
-  final int bestScore;
+  final int bestScore, score;
   final int coins;
   final Character runner;
   final Character chaser;
@@ -24,6 +25,7 @@ class PlayerProfile {
     if (coins < cost || selected(character)) return null;
     return PlayerProfile(
       bestScore: bestScore,
+      score: score,
       coins: coins - cost,
       runner: character.role == Role.runner ? character : runner,
       chaser: character.role == Role.chaser ? character : chaser,
@@ -32,9 +34,11 @@ class PlayerProfile {
     );
   }
 
-  PlayerProfile withTotals({required int bestScore, required int coins}) =>
+  PlayerProfile withTotals(
+          {required int score, required int bestScore, required int coins}) =>
       PlayerProfile(
         bestScore: bestScore,
+        score: score,
         coins: coins,
         runner: runner,
         chaser: chaser,

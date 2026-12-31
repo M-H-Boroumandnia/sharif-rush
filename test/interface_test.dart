@@ -55,9 +55,18 @@ void main() {
       expect(shopWidth, (size.width - 24).clamp(0, 380));
       await tester.tap(find.byTooltip('Main menu'));
       await settle();
-      await press('Start');
-      expect(find.byIcon(Icons.favorite), findsNWidgets(3));
+      await tester.tap(find.text('Start'));
+      await tester.pump();
       expect(find.text('Score  0'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 140));
+      final zoom = tester.widget<ScaleTransition>(find
+          .ancestor(
+              of: find.text('Start'), matching: find.byType(ScaleTransition))
+          .first);
+      expect(zoom.scale.value, closeTo(1.11, .01));
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(find.text('Start'), findsNothing);
+      expect(find.byIcon(Icons.favorite), findsNWidgets(3));
       await tester.binding.handlePopRoute();
       await settle();
       expect(find.text('Paused'), findsOneWidget);

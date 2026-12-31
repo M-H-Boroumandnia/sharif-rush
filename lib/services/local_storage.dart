@@ -22,6 +22,7 @@ class LocalStorage {
           orElse: () => fallback,
         );
     return PlayerProfile(
+        score: data['score'] as int? ?? 0,
         bestScore: data['bestScore'] as int,
         coins: data['coins'] as int,
         purchased: Set.unmodifiable(purchased),
@@ -32,6 +33,7 @@ class LocalStorage {
   Future<bool> save(PlayerProfile profile) => preferences.setString(
         _key,
         jsonEncode({
+          'score': profile.score,
           'bestScore': profile.bestScore,
           'coins': profile.coins,
           'runner': profile.runner.name,

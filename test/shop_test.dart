@@ -10,6 +10,40 @@ import 'package:sharif_rush/models/player_profile.dart';
 import 'package:sharif_rush/services/local_storage.dart';
 
 void main() {
+  testWidgets('scroll to the final outfits and retain score and balance',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final storage = LocalStorage(await SharedPreferences.getInstance());
+    await storage
+        .save(const PlayerProfile(score: 103, bestScore: 740, coins: 620));
+    await tester.pumpWidget(GameApp(storage: storage));
+    await tester.tap(find.text('Character shop'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byIcon(Icons.storefront_rounded), findsOneWidget);
+    for (final c in [Character.graduate, Character.dean]) {
+      await tester.tap(find.text(c.role == Role.runner ? 'Runner' : 'Chaser'));
+      await tester.pump();
+      final button = find.byKey(ValueKey(c));
+      await tester.scrollUntilVisible(button, 150,
+          scrollable: find.byType(Scrollable));
+      await tester.pump();
+      await tester.tap(button);
+      await tester.pump();
+      await tester.pump();
+      expect(storage.read().selected(c), isTrue);
+    }
+    await tester.tap(find.byTooltip('Main menu'));
+    await tester.pumpAndSettle();
+    for (final value in ['103', '740', '20']) {
+      expect(find.text(value), findsOneWidget);
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+
   for (final size in [
     const Size(320, 568),
     const Size(390, 800),

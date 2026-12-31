@@ -205,7 +205,14 @@ void main() {
     for (int i = 0; i < 2500 && !game.paused; i++) {
       await tick(1);
     }
-    await tick(15);
+    await tick(5);
+    final slide = tester.widget<SlideTransition>(find
+        .ancestor(
+            of: find.text('Game over'), matching: find.byType(SlideTransition))
+        .first);
+    expect(slide.position.value.dy, greaterThan(0));
+    await tick(11);
+    expect(slide.position.value.dy, 0);
     expect(find.text('Game over'), findsOneWidget);
     expect(game.collision.lives, 0);
     final finalStats = game.stats.value;

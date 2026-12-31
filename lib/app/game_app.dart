@@ -67,6 +67,31 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
     });
   }
 
+  static Widget transition(Widget child, Animation<double> animation) {
+    final progress = animation.drive(CurveTween(curve: Curves.easeOutCubic));
+    Widget content = child;
+    if (child is MainMenu) {
+      content = ScaleTransition(
+          scale: animation.drive(Tween(begin: 1.22, end: 1.0)),
+          alignment: const Alignment(0, .35),
+          child: child);
+    } else if (child is GameOverOverlay) {
+      content = SlideTransition(
+          position: progress
+              .drive(Tween(begin: const Offset(0, .16), end: Offset.zero)),
+          child: child);
+    }
+    return FadeTransition(opacity: animation, child: content);
+  }
+
+  static Widget layers(Widget? current, List<Widget> previous) =>
+      Stack(fit: StackFit.expand, children: [
+        for (final child in previous)
+          IgnorePointer(key: child.key, child: child),
+        if (current != null)
+          IgnorePointer(key: current.key, ignoring: false, child: current),
+      ]);
+
   double drag = 0;
   bool moved = false;
 
@@ -125,7 +150,11 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
                   child: Stack(fit: StackFit.expand, children: [
             if (screen != _Screen.menu && screen != _Screen.shop) playfield(),
             AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
+                duration: MediaQuery.maybeDisableAnimationsOf(context) ?? false
+                    ? Duration.zero
+                    : const Duration(milliseconds: 280),
+                transitionBuilder: transition,
+                layoutBuilder: layers,
                 child: switch (screen) {
                   _Screen.shop => CharacterShop(
                       storage: widget.storage, close: () => open(_Screen.menu)),

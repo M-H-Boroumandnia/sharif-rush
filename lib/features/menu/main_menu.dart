@@ -15,15 +15,6 @@ class MainMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MenuPage(children: [
-        FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(children: [
-              const Icon(Icons.military_tech_rounded, color: gold),
-              Text(' Best  ${profile.bestScore}', style: _stat),
-              const SizedBox(width: 38),
-              const Icon(Icons.monetization_on, color: gold),
-              Text(' Coins  ${profile.coins}', style: _stat),
-            ])),
         const FittedBox(
             fit: BoxFit.scaleDown,
             child: Text.rich(
@@ -45,6 +36,19 @@ class MainMenu extends StatelessWidget {
                           style: TextStyle(fontSize: 98, color: gold))
                     ]),
                 textAlign: TextAlign.center)),
+        Container(
+            margin: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 11),
+            decoration: BoxDecoration(
+                color: const Color(0xff102440),
+                borderRadius: BorderRadius.circular(18)),
+            child: Row(children: [
+              _stat(Icons.flag_rounded, 'Score', profile.score),
+              _divider,
+              _stat(Icons.military_tech_rounded, 'Best', profile.bestScore),
+              _divider,
+              _stat(Icons.monetization_on, 'Coins', profile.coins),
+            ])),
         AspectRatio(
             aspectRatio: 1.65,
             child: CustomPaint(
@@ -83,8 +87,32 @@ class MainMenu extends StatelessWidget {
         ])
       ]);
 
-  static const _stat =
-      TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: cream);
+  static const _divider = SizedBox(
+      width: 1, height: 35, child: ColoredBox(color: Color(0xff385575)));
+
+  Widget _stat(IconData icon, String label, int value) => Expanded(
+      child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Column(children: [
+            FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(children: [
+                  Icon(icon, size: 18, color: gold),
+                  const SizedBox(width: 4),
+                  Text(label,
+                      style: const TextStyle(
+                          color: Color(0xffcadaed),
+                          fontWeight: FontWeight.w600)),
+                ])),
+            const SizedBox(height: 3),
+            FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text('$value',
+                    style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: cream))),
+          ])));
 }
 
 class _Campus extends CustomPainter with Shapes {

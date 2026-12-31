@@ -24,7 +24,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final storage = LocalStorage(prefs);
-    var profile = const PlayerProfile(coins: 200, bestScore: 431);
+    var profile = const PlayerProfile(coins: 1450, bestScore: 431);
     for (final c in Character.values.where((c) => c.price > 0)) {
       final balance = profile.coins;
       profile = profile.choose(c)!;
@@ -40,8 +40,9 @@ void main() {
     profile = storage.read();
     expect(profile.bestScore, 431);
     expect(profile.coins, 10);
-    expect(profile.runner, Character.engineer);
-    expect(profile.chaser, Character.coach);
+    expect(profile.score, 120);
+    expect(profile.runner, Character.graduate);
+    expect(profile.chaser, Character.dean);
     for (final c in Character.values) {
       expect(profile.owns(c), isTrue);
       profile = profile.choose(c)!;

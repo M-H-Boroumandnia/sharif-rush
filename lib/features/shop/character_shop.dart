@@ -52,12 +52,14 @@ class _CharacterShopState extends State<CharacterShop>
   }
 
   @override
-  Widget build(BuildContext context) => MenuPage(children: [
+  Widget build(BuildContext context) => MenuPage(scrollable: false, children: [
         Row(children: [
           IconButton(
               onPressed: saving ? null : widget.close,
               tooltip: 'Main menu',
               icon: const Icon(Icons.arrow_back_rounded, color: cream)),
+          const Icon(Icons.storefront_rounded, color: gold, size: 30),
+          const SizedBox(width: 8),
           const Text('Shop',
               style: TextStyle(
                   fontSize: 29, fontWeight: FontWeight.w900, color: cream)),
@@ -90,8 +92,14 @@ class _CharacterShopState extends State<CharacterShop>
                       style: const TextStyle(fontWeight: FontWeight.bold))),
             ))
         ]),
-        for (final character in Character.values.where((c) => c.role == role))
-          _row(character),
+        const SizedBox(height: 8),
+        Expanded(
+            child: Scrollbar(
+                child: ListView(key: ValueKey(role), children: [
+          for (final character in Character.values.where((c) => c.role == role))
+            _row(character),
+        ]))),
+        const SizedBox(height: 8),
         Text(
             failed
                 ? 'Unable to save. Try again.'
