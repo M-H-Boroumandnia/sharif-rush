@@ -4,9 +4,13 @@ import '../../game/overlays/pause_overlay.dart';
 import '../../models/player_profile.dart';
 
 class MainMenu extends StatelessWidget {
-  const MainMenu({super.key, required this.profile, required this.start});
+  const MainMenu(
+      {super.key,
+      required this.profile,
+      required this.shop,
+      required this.start});
   final PlayerProfile profile;
-  final VoidCallback start;
+  final VoidCallback start, shop;
 
   @override
   Widget build(BuildContext context) => GamePanel(children: [
@@ -39,5 +43,9 @@ class MainMenu extends StatelessWidget {
             onPressed: start,
             icon: const Icon(Icons.play_arrow_rounded),
             label: const Text('Start')),
+        OutlinedButton.icon(
+            onPressed: shop,
+            icon: const Icon(Icons.storefront_rounded),
+            label: const Text('Character shop')),
       ]);
 }

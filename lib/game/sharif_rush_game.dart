@@ -18,7 +18,9 @@ class SharifRushGame extends FlameGame {
       this.onSave,
       this.onFinish,
       Random? random})
-      : score = ScoreManager(profile),
+      : player = Player(profile.runner),
+        chaser = Chaser(profile.chaser),
+        score = ScoreManager(profile),
         spawner = SpawnManager(random) {
     pauseWhenBackgrounded = false;
   }
@@ -27,8 +29,8 @@ class SharifRushGame extends FlameGame {
   final void Function(PlayerProfile)? onSave;
   final VoidCallback? onFinish;
   final stats = ValueNotifier<RunStats>((score: 0, coins: 0, lives: 3));
-  final player = Player();
-  final chaser = Chaser();
+  final Player player;
+  final Chaser chaser;
   final campus = Environment();
   final objects = <RoadArt>[];
   final difficulty = DifficultyManager();

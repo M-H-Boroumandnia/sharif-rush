@@ -5,7 +5,7 @@ const ink = Color(0xff142846);
 const gold = Color(0xffffc74c);
 const cream = Color(0xfffff5db);
 
-abstract class CampusArt extends Component {
+abstract class CampusArt extends Component with Shapes {
   late Vector2 viewport;
 
   @override
@@ -13,7 +13,9 @@ abstract class CampusArt extends Component {
     super.onGameResize(size);
     viewport = size.clone();
   }
+}
 
+mixin Shapes {
   void box(Canvas canvas, double x, double y, double w, double h, Color color,
       [double r = 0]) {
     canvas.drawRRect(

@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import '../features/menu/main_menu.dart';
+import '../features/shop/character_shop.dart';
 import '../game/components/environment.dart';
 import '../game/overlays/hud_overlay.dart';
 import '../game/overlays/game_over_overlay.dart';
@@ -17,11 +18,11 @@ class GameApp extends StatefulWidget {
   State<GameApp> createState() => _GameAppState();
 }
 
-enum _Screen { menu, playing, paused, over }
+enum _Screen { menu, shop, playing, paused, over }
 
 class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   var screen = _Screen.menu;
-  var game = SharifRushGame(menu: true);
+  late var game = SharifRushGame(menu: true, profile: widget.storage.read());
 
   @override
   void initState() {
@@ -111,7 +112,12 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
         home: PopScope(
           canPop: screen == _Screen.menu,
           onPopInvokedWithResult: (didPop, result) {
-            if (!didPop) pause();
+            if (didPop) return;
+            if (screen == _Screen.shop) {
+              open(_Screen.menu);
+            } else {
+              pause();
+            }
           },
           child: Scaffold(
               body: SafeArea(
@@ -120,7 +126,10 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
             AnimatedSwitcher(
                 duration: const Duration(milliseconds: 180),
                 child: switch (screen) {
+                  _Screen.shop => CharacterShop(
+                      storage: widget.storage, close: () => open(_Screen.menu)),
                   _Screen.menu => MainMenu(
+                      shop: () => setState(() => screen = _Screen.shop),
                       profile: widget.storage.read(),
                       start: () => open(_Screen.playing)),
                   _Screen.playing => ValueListenableBuilder(
