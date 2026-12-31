@@ -1,36 +1,46 @@
 # Sharif Rush
 
-یک بازی دوبعدی دویدن بی‌پایان در محوطه دانشگاه صنعتی شریف. مسیر سه خط دارد و سرعت در ۴۲ ثانیه نخست هر دور به‌تدریج به ۲٫۲ برابر سرعت اولیه می‌رسد و سپس ثابت می‌ماند. در هر دور با سه جان از خط وسط شروع می‌کنید. هر مانع یک جان کم می‌کند. وسایل دانشجویی کنار موانع هم به امتیاز دور اضافه می‌کنند و هم موجودی سکه را بالا می‌برند.
+Sharif Rush is an offline Android endless runner built with Flutter and Flame. Race through a campus inspired by Sharif University of Technology, dodge barriers across three lanes, and collect everything from lecture notes to laptops.
 
-## بازی
+<p align="center">
+  <a href="docs/Sharif-Rush.mp4"><img src="docs/start.png" width="29%" alt="Start screen with the selected runner and chaser"></a>
+  <a href="docs/Sharif-Rush.mp4"><img src="docs/run.png" width="29%" alt="Runner changing lanes to collect notes on campus"></a>
+  <a href="docs/Sharif-Rush.mp4"><img src="docs/result.png" width="29%" alt="Game over with a new best score of 690"></a>
+</p>
 
-- با **Start** دویدن شروع می‌شود. برای رفتن به خط کناری، انگشت را به چپ یا راست بکشید.
-- پس از برخورد، دونده ۱٫۵ ثانیه چشمک می‌زند. در این مدت می‌توان آیتم برداشت و برخورد دیگری جان کم نمی‌کند.
-- دکمه توقف، Back اندروید و رفتن به پس‌زمینه بازی را متوقف می‌کنند. کارت توقف امتیاز دور، رکورد و سکه‌های کسب‌شده را نشان می‌دهد. با **Resume** همان دور ادامه پیدا می‌کند.
-- **Restart** دور تازه‌ای را شروع می‌کند. **Main menu** زیر عنوان بازی، امتیاز آخرین دور، رکورد و موجودی کل سکه را نشان می‌دهد.
+**[Watch the gameplay demo (MP4, 26 seconds)](docs/Sharif-Rush.mp4)** · [Technical report in Persian](docs/README.md)
 
-## فروشگاه شخصیت‌ها
+## How to play
 
-در **Character shop**، زبانه **Runner** برای انتخاب دونده و **Chaser** برای انتخاب تعقیب‌کننده است. برای هر نقش شش شخصیت وجود دارد. هر شخصیت نماینده یک رشته دانشگاهی است. مهندسی کامپیوتر برای دونده و فیزیک برای تعقیب‌کننده از ابتدا آزادند. با کشیدن فهرست به بالا، بقیه شخصیت‌ها دیده می‌شوند. با **Buy** شخصیت خریداری و همان لحظه انتخاب می‌شود. برای تغییر شخصیت‌های آزاد از **Select** استفاده کنید. انتخاب هر نقش جداگانه ذخیره می‌شود.
+Start in the middle lane with three lives. The runner moves automatically. Swipe left or right to move one lane at a time. Pedestrian bridges cast shadows across the road, and you can run safely beneath them.
 
-مسیر از کنار کتابخانه، آزمایشگاه، زمین بسکتبال، کافه، میدان آب‌نما، باغچه، ساختمان ساعت و آتلیه می‌گذرد. نیمکت‌ها و فضای سبز کنار خیابان قرار دارند و جزو موانع نیستند.
+- **Avoid barriers.** A hit costs one life. While the runner flashes for 1.5 seconds, you can still collect items without taking another hit.
+- **Build your score.** Distance and collected coins count toward your score. The pace increases for the first 42 seconds, then stays at 2.2 times the starting speed.
+- **Pause and resume.** Tap the pause button, press Android Back, or switch apps to pause. The run stays paused until you tap **Resume**.
+- **Try again.** The third hit ends the run. **Restart** resets the run while keeping your best score, coin balance, and purchases.
 
-## اجرا روی اندروید
+## Character shop
 
-نسخه‌های استفاده‌شده برای ساخت پروژه Flutter 3.24.4، Dart 3.5.4 و Android SDK 34 هستند. بازی پس از نصب آفلاین اجرا می‌شود.
+Choose a runner and a chaser from 12 university majors. Computer Engineering and Physics are free. The other five characters in each role cost 25, 75, 125, 200, or 300 coins.
+
+**Buy** unlocks and equips a character. Use **Select** to switch between unlocked characters for free. Each outfit has its own look and running animation. All characters share the same speed and collision rules.
+
+## Run on Android
+
+The project was tested with Flutter 3.24.4, Dart 3.5.4, and Android SDK 34. Connect an Android device with USB debugging enabled or start an emulator, then run these commands from the project root.
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-برای دریافت بسته‌ها در محیطی که دسترسی به pub.dev محدود است، مخزن جایگزین استفاده‌شده در فایل قفل با دستور زیر برای همان نشست ترمینال فعال می‌شود.
+If your network blocks pub.dev, set the package mirror used for this build before running `flutter pub get`.
 
 ```sh
 export PUB_HOSTED_URL=https://pub.flutter-io.cn
 ```
 
-## آزمون و ساخت
+## Test and build
 
 ```sh
 flutter analyze
@@ -38,6 +48,16 @@ flutter test
 flutter build apk --release
 ```
 
-مسیر فایل نصب `build/app/outputs/flutter-apk/app-release.apk` است. این ساخت از کلید آزمایشی محلی اندروید استفاده می‌کند.
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. This coursework build uses the local Android debug key for signing. The installed game runs offline.
 
-[گزارش فنی، نتایج آزمون و منابع](docs/README.md)
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| [lib/app](lib/app) | Screen changes, swipe input, and Android lifecycle handling |
+| [lib/game](lib/game) | Flame game loop, campus rendering, spawning, collision detection, scoring, and overlays |
+| [lib/features](lib/features) | Main menu, shop, and character artwork |
+| [lib/models](lib/models) and [lib/services](lib/services) | Character and item definitions, player profile, and local saves |
+| [test](test) | Gameplay, scrolling, interface, shop, and storage tests |
+
+The [technical report](docs/README.md) covers the gameplay formulas, obstacle spacing, test results, and asset licenses.
