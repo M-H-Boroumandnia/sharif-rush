@@ -18,6 +18,7 @@ class CharacterShop extends StatefulWidget {
 class _CharacterShopState extends State<CharacterShop>
     with SingleTickerProviderStateMixin {
   late PlayerProfile profile = widget.storage.read();
+  final scroll = ScrollController(keepScrollOffset: false);
   Role role = Role.runner;
   bool saving = false;
   bool failed = false;
@@ -27,6 +28,7 @@ class _CharacterShopState extends State<CharacterShop>
 
   @override
   void dispose() {
+    scroll.dispose();
     cycle.dispose();
     super.dispose();
   }
@@ -94,11 +96,21 @@ class _CharacterShopState extends State<CharacterShop>
         ]),
         const SizedBox(height: 8),
         Expanded(
-            child: Scrollbar(
-                child: ListView(key: ValueKey(role), children: [
-          for (final character in Character.values.where((c) => c.role == role))
-            _row(character),
-        ]))),
+            child: RawScrollbar(
+                key: ValueKey(role),
+                controller: scroll,
+                thickness: 4,
+                radius: const Radius.circular(2),
+                thumbColor: const Color(0xff91acc1),
+                crossAxisMargin: 1,
+                child: ListView(
+                    controller: scroll,
+                    padding: const EdgeInsets.only(right: 10),
+                    children: [
+                      for (final character
+                          in Character.values.where((c) => c.role == role))
+                        _row(character),
+                    ]))),
         const SizedBox(height: 8),
         Text(
             failed

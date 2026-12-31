@@ -171,7 +171,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
                           pause: pause)),
                   _Screen.over => GameOverOverlay(
                       score: game.score.score,
-                      best: game.score.profile.bestScore,
+                      previousBest: game.score.initial.bestScore,
                       coins: game.score.coins,
                       restart: () => open(_Screen.playing),
                       menu: () => open(_Screen.menu)),

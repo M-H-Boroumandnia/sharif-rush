@@ -96,10 +96,34 @@ void main() {
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(
             body: GameOverOverlay(
-                score: 20, best: 80, coins: 5, restart: () {}, menu: () {}))));
+                score: 20,
+                previousBest: 80,
+                coins: 5,
+                restart: () {},
+                menu: () {}))));
     expect(tester.getSize(find.byType(DecoratedBox).first).width, 380);
-    expect(find.text('Score  20'), findsOneWidget);
-    expect(find.text('Best  80'), findsOneWidget);
-    expect(find.text('Coins earned  5'), findsOneWidget);
+    expect(tester.getCenter(find.text('Game over')).dx,
+        closeTo(tester.getCenter(find.text('20')).dx, 1));
+    expect(find.text('20'), findsOneWidget);
+    expect(find.text('80'), findsOneWidget);
+    expect(find.text('+5'), findsOneWidget);
+    expect(find.text('New best'), findsNothing);
+  });
+  testWidgets('a record fits on a small results card', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: GameOverOverlay(
+                score: 12345678,
+                previousBest: 800,
+                coins: 123456,
+                restart: () {},
+                menu: () {}))));
+    expect(find.text('New best'), findsOneWidget);
+    expect(find.text('12345678'), findsNWidgets(2));
+    expect(find.text('+123456'), findsOneWidget);
+    expect(find.text('Main menu').hitTestable(), findsOneWidget);
   });
 }

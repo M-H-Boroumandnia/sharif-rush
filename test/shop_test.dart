@@ -31,6 +31,10 @@ void main() {
       await tester.scrollUntilVisible(button, 150,
           scrollable: find.byType(Scrollable));
       await tester.pump();
+      final list = tester.getRect(find.byType(ListView));
+      final row = tester.getRect(
+          find.ancestor(of: button, matching: find.byType(Container)).first);
+      expect(list.right - row.right, greaterThanOrEqualTo(10));
       await tester.tap(button);
       await tester.pump();
       await tester.pump();
