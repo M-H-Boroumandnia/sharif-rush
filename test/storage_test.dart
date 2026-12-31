@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sharif_rush/game/systems/score_manager.dart';
+import 'package:sharif_rush/models/character_model.dart';
 import 'package:sharif_rush/models/player_profile.dart';
 import 'package:sharif_rush/services/local_storage.dart';
-
-import 'package:sharif_rush/models/character_model.dart';
-import 'package:sharif_rush/game/systems/score_manager.dart';
 
 void main() {
   test('old profiles keep totals and start with both free characters',

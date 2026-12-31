@@ -42,12 +42,13 @@ class SharifRushGame extends FlameGame {
   Future<void> onLoad() async {
     await super.onLoad();
     if (menu) {
-      player.depth = .77;
-      chaser.depth = .92;
+      player.lane = -.62;
+      chaser.lane = .62;
+      player.depth = chaser.depth = .87;
     }
     player.priority = 2;
     chaser.priority = 2;
-    await addAll([campus, player, chaser, CampusBridge(campus)]);
+    await addAll([campus, player, chaser, CampusBridge(campus, menu: menu)]);
     if (!menu) _spawn();
   }
 

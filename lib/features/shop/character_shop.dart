@@ -65,24 +65,22 @@ class _CharacterShopState extends State<CharacterShop>
               border: Border.all(color: cream, width: 2)),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
-              const Expanded(
-                  child: FittedBox(
-                      alignment: Alignment.centerLeft,
-                      fit: BoxFit.scaleDown,
-                      child: Text('Shop',
-                          style: TextStyle(
-                              fontSize: 29,
-                              fontWeight: FontWeight.w900,
-                              color: cream)))),
-              const Icon(Icons.monetization_on, color: gold),
-              Flexible(
+              const Text('Shop',
+                  style: TextStyle(
+                      fontSize: 29, fontWeight: FontWeight.w900, color: cream)),
+              const SizedBox(width: 12),
+              Expanded(
                   child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(' ${profile.coins}',
-                          style: const TextStyle(
-                              color: gold,
-                              fontSize: 19,
-                              fontWeight: FontWeight.bold)))),
+                      alignment: Alignment.centerRight,
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icon(Icons.monetization_on, color: gold),
+                        Text(' ${profile.coins}',
+                            style: const TextStyle(
+                                color: gold,
+                                fontSize: 19,
+                                fontWeight: FontWeight.bold)),
+                      ]))),
               IconButton(
                   onPressed: saving ? null : widget.close,
                   tooltip: 'Main menu',

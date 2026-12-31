@@ -1,7 +1,7 @@
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flame/components.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sharif_rush/game/components/environment.dart';
 
@@ -22,8 +22,17 @@ void main() {
 
     const stride = 400 * 4;
     final initial = await frame(0);
-    expect(await frame(320), orderedEquals(initial));
-    for (final offset in [0, 200, 310]) {
+    expect(await frame(320 * Environment.districts.length),
+        orderedEquals(initial));
+    for (int i = 1; i < Environment.districts.length; i++) {
+      final next = await frame(320 * i);
+      expect(listEquals(next, initial), isFalse);
+    }
+    for (final offset in [
+      0,
+      200,
+      for (int i = 1; i <= Environment.districts.length; i++) 320 * i - 10
+    ]) {
       final before = await frame(offset);
       final after = await frame(offset + 20);
       for (var y = 0; y < 800; y++) {
