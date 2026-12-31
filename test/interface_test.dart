@@ -4,9 +4,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sharif_rush/app/game_app.dart';
 import 'package:sharif_rush/game/overlays/game_over_overlay.dart';
+import 'package:sharif_rush/game/overlays/hud_overlay.dart';
 import 'package:sharif_rush/services/local_storage.dart';
 
 void main() {
+  testWidgets('large totals leave the hearts and pause control visible',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: HudOverlay(
+                score: 12345678, coins: 123456, lives: 1, pause: () {}))));
+    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    expect(find.byIcon(Icons.favorite_border), findsNWidgets(2));
+    expect(tester.getRect(find.text('12345678')).right,
+        lessThan(tester.getRect(find.text('123456')).left));
+    expect(tester.getRect(find.text('123456')).right,
+        lessThan(tester.getRect(find.byIcon(Icons.favorite)).left));
+    final button = tester.getSize(find.byType(IconButton));
+    expect(button.shortestSide, greaterThanOrEqualTo(48));
+  });
+
   for (final size in [
     const Size(320, 568),
     const Size(430, 932),
@@ -57,7 +77,10 @@ void main() {
       await settle();
       await tester.tap(find.text('Start'));
       await tester.pump();
-      expect(find.text('Score  0'), findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(HudOverlay), matching: find.text('0')),
+          findsNWidgets(2));
       await tester.pump(const Duration(milliseconds: 140));
       final zoom = tester.widget<ScaleTransition>(find
           .ancestor(

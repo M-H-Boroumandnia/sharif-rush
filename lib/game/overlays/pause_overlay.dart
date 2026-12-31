@@ -16,7 +16,7 @@ class GamePanel extends StatelessWidget {
                 child: Container(
           constraints: menuConstraints,
           margin: menuMargin,
-          padding: const EdgeInsets.all(22),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 30),
           decoration: BoxDecoration(
               color: ink,
               borderRadius: BorderRadius.circular(26),
@@ -30,7 +30,7 @@ class GamePanel extends StatelessWidget {
               children: [
                 for (final child in children)
                   Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      padding: const EdgeInsets.symmetric(vertical: 7),
                       child: DefaultTextStyle(
                           style: const TextStyle(
                               fontFamily: 'Roboto',
