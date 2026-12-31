@@ -21,9 +21,18 @@ void main() {
     }
 
     const stride = 400 * 4;
+    final initial = await frame(0);
+    expect(await frame(320), orderedEquals(initial));
     for (final offset in [0, 200, 310]) {
       final before = await frame(offset);
       final after = await frame(offset + 20);
+      for (var y = 0; y < 800; y++) {
+        int red(int x) => after[y * stride + x * 4];
+        final stripe = red(157) > 105;
+        expect(red(243) > 105, stripe);
+        expect(red(69) < 200, stripe);
+        expect(red(330) < 200, stripe);
+      }
       for (final (start, end) in [(0, 71), (71, 329), (329, 400)]) {
         var error = 0;
         for (var y = 0; y < 780; y++) {

@@ -27,6 +27,7 @@ abstract class CampusArt extends Component {
 }
 
 class Environment extends CampusArt {
+  static const block = 320.0;
   double distance = 0;
   @override
   void render(Canvas canvas) {
@@ -38,9 +39,21 @@ class Environment extends CampusArt {
     box(canvas, 58, 0, 284, h, const Color(0xff519a80));
     box(canvas, 64, 0, 272, h, cream);
     box(canvas, 71, 0, 258, h, const Color(0xff425979));
-    for (double y = shift % 54 - 54; y < h; y += 54) {
+    canvas.translate(0, shift % block);
+    for (double top = -2 * block; top < h + block; top += block) {
+      _drawBlock(canvas, top);
+    }
+    canvas.restore();
+  }
+
+  void _drawBlock(Canvas canvas, double top) {
+    for (var i = 0; i < 3; i++) {
+      final y = top + i * (block / 3);
       for (final x in [157.0, 243.0]) {
-        box(canvas, x - 1.5, y, 3, 24, const Color(0xff91acc1), 2);
+        box(canvas, x - 1.5, y, 3, 44, const Color(0xff91acc1), 2);
+      }
+      for (final x in [64.0, 329.0]) {
+        box(canvas, x, y, 7, 44, const Color(0xff90a4ae));
       }
     }
     for (int side = 0; side < 2; side++) {
@@ -49,32 +62,28 @@ class Environment extends CampusArt {
         canvas.translate(400, 0);
         canvas.scale(-1, 1);
       }
-      for (double y = -380 + (side * 110 + shift) % 320;
-          y < h + 100;
-          y += 320) {
-        box(canvas, -8, y + 10, 63, 146, const Color(0xff418a76), 5);
-        box(canvas, -12, y, 63, 142, const Color(0xffae5848), 4);
-        box(canvas, -12, y, 63, 125, cream, 4);
-        box(canvas, -12, y + 6, 57, 112, const Color(0xffe98b55), 3);
-        for (double i = 14; i < 110; i += 19) {
-          box(canvas, 0, y + i, 45, 3, const Color(0xffce6848));
-        }
-        for (double x = 1; x < 42; x += 13) {
-          box(canvas, x, y + 128, 9, 10, ink, 1);
-        }
-        box(canvas, 13, y + 39, 19, 42, cream, 2);
-        box(canvas, 16, y + 42, 13, 35, const Color(0xff45738b));
-        for (final t in [y + 192, y + 269]) {
-          dot(canvas, 39, t + 9, 29, const Color(0xff408e70));
-          dot(canvas, 35, t, 29, const Color(0xff126457));
-          dot(canvas, 29, t - 6, 23, const Color(0xff239067));
-          dot(canvas, 23, t - 13, 13, const Color(0xff52bc74));
-          dot(canvas, 45, t - 6, 9, const Color(0xff38aa71));
-        }
+      final y = top - 60 + side * 110;
+      box(canvas, -8, y + 10, 63, 146, const Color(0xff418a76), 5);
+      box(canvas, -12, y, 63, 142, const Color(0xffae5848), 4);
+      box(canvas, -12, y, 63, 125, cream, 4);
+      box(canvas, -12, y + 6, 57, 112, const Color(0xffe98b55), 3);
+      for (double i = 14; i < 110; i += 19) {
+        box(canvas, 0, y + i, 45, 3, const Color(0xffce6848));
+      }
+      for (double x = 1; x < 42; x += 13) {
+        box(canvas, x, y + 128, 9, 10, ink, 1);
+      }
+      box(canvas, 13, y + 39, 19, 42, cream, 2);
+      box(canvas, 16, y + 42, 13, 35, const Color(0xff45738b));
+      for (final t in [y + 192, y + 269]) {
+        dot(canvas, 39, t + 9, 29, const Color(0xff408e70));
+        dot(canvas, 35, t, 29, const Color(0xff126457));
+        dot(canvas, 29, t - 6, 23, const Color(0xff239067));
+        dot(canvas, 23, t - 13, 13, const Color(0xff52bc74));
+        dot(canvas, 45, t - 6, 9, const Color(0xff38aa71));
       }
       canvas.restore();
     }
-    canvas.restore();
   }
 }
 
