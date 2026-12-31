@@ -45,9 +45,12 @@ void main() {
       }
 
       await settle();
-      final startWidth = panelWidth('Start');
+      final content = find.byKey(const ValueKey('menuContent'));
+      final startWidth = tester.getSize(content).width;
+      expect(find.byType(GameWidget), findsNothing);
       await press('Character shop');
-      final shopWidth = panelWidth('Shop');
+      final shopWidth = tester.getSize(content).width;
+      expect(find.byType(GameWidget), findsNothing);
       expect(startWidth, shopWidth);
       expect(shopWidth, (size.width - 24).clamp(0, 380));
       await tester.tap(find.byTooltip('Main menu'));
@@ -85,6 +88,7 @@ void main() {
         home: Scaffold(
             body: GameOverOverlay(
                 score: 20, best: 80, coins: 5, restart: () {}, menu: () {}))));
+    expect(tester.getSize(find.byType(DecoratedBox).first).width, 380);
     expect(find.text('Score  20'), findsOneWidget);
     expect(find.text('Best  80'), findsOneWidget);
     expect(find.text('Coins earned  5'), findsOneWidget);

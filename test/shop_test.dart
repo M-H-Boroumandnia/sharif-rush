@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sharif_rush/app/game_app.dart';
+import 'package:sharif_rush/features/characters/character_art.dart';
 import 'package:sharif_rush/game/sharif_rush_game.dart';
 import 'package:sharif_rush/models/character_model.dart';
 import 'package:sharif_rush/models/player_profile.dart';
@@ -60,8 +61,12 @@ void main() {
       expect(storage.read().chaser, Character.professor);
       await tester.binding.handlePopRoute();
       await wait();
-      expect(game().player.look, Character.athlete);
-      expect(game().chaser.look, Character.professor);
+      final previews = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((w) => w.painter)
+          .whereType<CharacterArt>();
+      expect(previews.map((p) => p.look),
+          [Character.athlete, Character.professor]);
       await tester.pumpWidget(const SizedBox());
       await prefs.reload();
       await tester.pumpWidget(GameApp(storage: LocalStorage(prefs)));

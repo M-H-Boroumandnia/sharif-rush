@@ -65,13 +65,16 @@ void main() {
   });
   test('speed rises monotonically to the cap and stays there', () {
     final d = DifficultyManager();
-    expect(d.speed, .29);
+    expect(d.speed, .35);
+    final start = d.speed;
     for (int i = 0; i < 120; i++) {
       final previous = d.speed;
       d.advance(1);
-      expect(d.speed, inInclusiveRange(previous, .52));
+      expect(d.speed, inInclusiveRange(previous, .77));
+      if (i == 40) expect(d.speed, closeTo(.76, 1e-10));
+      if (i == 41) expect(d.speed, closeTo(.77, 1e-10));
     }
-    expect(d.speed, .52);
+    expect(d.speed, closeTo(start * 2.2, 1e-10));
   });
   test('10000 patterns leave time for two moves and a safe collectible', () {
     final spawner = SpawnManager(Random(42));
@@ -100,10 +103,10 @@ void main() {
     final bridge = game.children.whereType<CampusBridge>().single;
     expect(bridge.priority, greaterThan(game.player.priority));
     expect(bridge.priority, greaterThan(game.chaser.priority));
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 4; i++) {
       game.update(.25);
     }
-    expect(game.campus.distance + .24, closeTo(game.player.depth, .01));
+    expect(game.campus.distance + .32, closeTo(game.player.depth, .01));
     expect(game.children.whereType<CampusArt>().last, bridge);
     expect(game.collision.lives, 3);
     await tester.pumpWidget(const SizedBox());

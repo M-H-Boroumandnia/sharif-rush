@@ -13,8 +13,7 @@ import 'systems/spawn_manager.dart';
 
 class SharifRushGame extends FlameGame {
   SharifRushGame(
-      {this.menu = false,
-      PlayerProfile profile = const PlayerProfile(),
+      {PlayerProfile profile = const PlayerProfile(),
       this.onSave,
       this.onFinish,
       Random? random})
@@ -25,7 +24,6 @@ class SharifRushGame extends FlameGame {
     pauseWhenBackgrounded = false;
   }
 
-  final bool menu;
   final void Function(PlayerProfile)? onSave;
   final VoidCallback? onFinish;
   final stats = ValueNotifier<RunStats>((score: 0, coins: 0, lives: 3));
@@ -41,15 +39,10 @@ class SharifRushGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    if (menu) {
-      player.lane = -.62;
-      chaser.lane = .62;
-      player.depth = chaser.depth = .87;
-    }
     player.priority = 2;
     chaser.priority = 2;
-    await addAll([campus, player, chaser, CampusBridge(campus, menu: menu)]);
-    if (!menu) _spawn();
+    await addAll([campus, player, chaser, CampusBridge(campus)]);
+    _spawn();
   }
 
   void _spawn() {
@@ -60,14 +53,14 @@ class SharifRushGame extends FlameGame {
   }
 
   void checkpoint() {
-    if (!menu) onSave?.call(score.profile);
+    onSave?.call(score.profile);
   }
 
   @override
   void update(double dt) {
     if (paused) return;
     super.update(dt);
-    if (menu || !isLoaded || size.y <= 0 || collision.lives == 0) return;
+    if (!isLoaded || size.y <= 0 || collision.lives == 0) return;
     var remaining = min(dt, .25);
     final oldCoins = score.coins;
     while (remaining > 0 && collision.lives > 0) {

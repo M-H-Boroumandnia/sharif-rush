@@ -30,8 +30,9 @@ void main() {
     }
     for (final offset in [
       0,
+      30,
       200,
-      for (int i = 1; i <= Environment.districts.length; i++) 320 * i - 10
+      for (int i = 1; i <= Environment.districts.length; i++) 320 * i + 30
     ]) {
       final before = await frame(offset);
       final after = await frame(offset + 20);

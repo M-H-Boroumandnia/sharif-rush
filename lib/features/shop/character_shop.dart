@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../game/components/environment.dart';
-import '../../game/overlays/pause_overlay.dart';
+import '../menu/menu_page.dart';
 import '../../models/character_model.dart';
 import '../../models/player_profile.dart';
 import '../../services/local_storage.dart';
@@ -52,72 +52,53 @@ class _CharacterShopState extends State<CharacterShop>
   }
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-        color: const Color(0x95112640),
-        child: Center(
-            child: SingleChildScrollView(
-                child: Container(
-          constraints: GamePanel.menuConstraints,
-          margin: GamePanel.menuMargin,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-              color: ink,
-              borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: cream, width: 2)),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Row(children: [
-              const Text('Shop',
-                  style: TextStyle(
-                      fontSize: 29, fontWeight: FontWeight.w900, color: cream)),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerRight,
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        const Icon(Icons.monetization_on, color: gold),
-                        Text(' ${profile.coins}',
-                            style: const TextStyle(
-                                color: gold,
-                                fontSize: 19,
-                                fontWeight: FontWeight.bold)),
-                      ]))),
-              IconButton(
-                  onPressed: saving ? null : widget.close,
-                  tooltip: 'Main menu',
-                  icon: const Icon(Icons.close, color: cream)),
-            ]),
-            const SizedBox(height: 10),
-            Row(children: [
-              for (final tab in Role.values)
-                Expanded(
-                    child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: TextButton(
-                      style: TextButton.styleFrom(
-                          backgroundColor:
-                              role == tab ? gold : const Color(0xff263e60),
-                          foregroundColor: role == tab ? ink : cream),
-                      onPressed: () => setState(() => role = tab),
-                      child: Text(tab == Role.runner ? 'Runner' : 'Chaser',
-                          style: const TextStyle(fontWeight: FontWeight.bold))),
-                ))
-            ]),
-            const SizedBox(height: 8),
-            for (final character
-                in Character.values.where((c) => c.role == role))
-              _row(character),
-            const SizedBox(height: 8),
-            Text(
-                failed
-                    ? 'Unable to save. Try again.'
-                    : 'Buy once to unlock and select.',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Color(0xffcadaed), fontSize: 13)),
-            const SizedBox(height: 6),
-          ]),
-        ))),
-      );
+  Widget build(BuildContext context) => MenuPage(children: [
+        Row(children: [
+          IconButton(
+              onPressed: saving ? null : widget.close,
+              tooltip: 'Main menu',
+              icon: const Icon(Icons.arrow_back_rounded, color: cream)),
+          const Text('Shop',
+              style: TextStyle(
+                  fontSize: 29, fontWeight: FontWeight.w900, color: cream)),
+          const SizedBox(width: 12),
+          Expanded(
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.monetization_on, color: gold),
+                    Text(' ${profile.coins}',
+                        style: const TextStyle(
+                            color: gold,
+                            fontSize: 19,
+                            fontWeight: FontWeight.bold)),
+                  ]))),
+        ]),
+        Row(children: [
+          for (final tab in Role.values)
+            Expanded(
+                child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: TextButton(
+                  style: TextButton.styleFrom(
+                      backgroundColor:
+                          role == tab ? gold : const Color(0xff263e60),
+                      foregroundColor: role == tab ? ink : cream),
+                  onPressed: () => setState(() => role = tab),
+                  child: Text(tab == Role.runner ? 'Runner' : 'Chaser',
+                      style: const TextStyle(fontWeight: FontWeight.bold))),
+            ))
+        ]),
+        for (final character in Character.values.where((c) => c.role == role))
+          _row(character),
+        Text(
+            failed
+                ? 'Unable to save. Try again.'
+                : 'Buy once to unlock and select.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Color(0xffcadaed), fontSize: 13)),
+      ]);
 
   Widget _row(Character character) {
     final selected = profile.selected(character);

@@ -22,7 +22,7 @@ enum _Screen { menu, shop, playing, paused, over }
 
 class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   var screen = _Screen.menu;
-  late var game = SharifRushGame(menu: true, profile: widget.storage.read());
+  late SharifRushGame game;
 
   @override
   void initState() {
@@ -55,13 +55,14 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
 
   void open(_Screen next) {
     setState(() {
-      game = SharifRushGame(
-          menu: next == _Screen.menu,
-          profile: widget.storage.read(),
-          onSave: widget.storage.save,
-          onFinish: () {
-            if (mounted) setState(() => screen = _Screen.over);
-          });
+      if (next == _Screen.playing) {
+        game = SharifRushGame(
+            profile: widget.storage.read(),
+            onSave: widget.storage.save,
+            onFinish: () {
+              if (mounted) setState(() => screen = _Screen.over);
+            });
+      }
       screen = next;
     });
   }
@@ -122,7 +123,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
           child: Scaffold(
               body: SafeArea(
                   child: Stack(fit: StackFit.expand, children: [
-            playfield(),
+            if (screen != _Screen.menu && screen != _Screen.shop) playfield(),
             AnimatedSwitcher(
                 duration: const Duration(milliseconds: 180),
                 child: switch (screen) {

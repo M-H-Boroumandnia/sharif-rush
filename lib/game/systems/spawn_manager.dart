@@ -7,7 +7,7 @@ import '../components/obstacle.dart';
 class SpawnManager {
   SpawnManager([Random? random]) : random = random ?? Random();
   final Random random;
-  static const gap = .64;
+  static const gap = .8;
   static const patterns = [
     [0],
     [-1],

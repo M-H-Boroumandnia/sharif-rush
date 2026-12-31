@@ -1,11 +1,12 @@
 import 'dart:math';
 
 class DifficultyManager {
-  static const maxSpeed = .52;
+  static const startSpeed = .35;
+  static const maxSpeed = startSpeed * 2.2;
   double elapsed = 0;
   double distance = 0;
 
-  double get speed => min(.29 + elapsed * .005, maxSpeed);
+  double get speed => min(startSpeed + elapsed * .01, maxSpeed);
 
   double advance(double dt) {
     final initial = speed;
