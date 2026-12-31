@@ -6,7 +6,7 @@ import '../game/components/environment.dart';
 import '../game/overlays/hud_overlay.dart';
 import '../game/overlays/game_over_overlay.dart';
 import '../game/overlays/pause_overlay.dart';
-import '../game/campus_rush_game.dart';
+import '../game/sharif_rush_game.dart';
 import '../services/local_storage.dart';
 
 class GameApp extends StatefulWidget {
@@ -21,7 +21,7 @@ enum _Screen { menu, playing, paused, over }
 
 class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   var screen = _Screen.menu;
-  var game = CampusRushGame(menu: true);
+  var game = SharifRushGame(menu: true);
 
   @override
   void initState() {
@@ -54,7 +54,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
 
   void open(_Screen next) {
     setState(() {
-      game = CampusRushGame(
+      game = SharifRushGame(
           menu: next == _Screen.menu,
           profile: widget.storage.read(),
           onSave: widget.storage.save,
@@ -95,7 +95,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Campus Rush',
+        title: 'Sharif Rush',
         theme: ThemeData(
           fontFamily: 'Roboto',
           colorScheme: const ColorScheme.dark(

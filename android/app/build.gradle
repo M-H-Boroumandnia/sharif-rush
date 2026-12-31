@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.campus_rush"
+    namespace = "com.example.sharif_rush"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.campus_rush"
+        applicationId = "com.example.sharif_rush"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

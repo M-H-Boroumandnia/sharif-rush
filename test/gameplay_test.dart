@@ -3,18 +3,19 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:campus_rush/app/game_app.dart';
-import 'package:campus_rush/game/campus_rush_game.dart';
-import 'package:campus_rush/game/components/collectible.dart';
-import 'package:campus_rush/game/components/obstacle.dart';
-import 'package:campus_rush/game/components/player.dart';
-import 'package:campus_rush/game/systems/collision_manager.dart';
-import 'package:campus_rush/game/systems/difficulty_manager.dart';
-import 'package:campus_rush/game/systems/score_manager.dart';
-import 'package:campus_rush/game/systems/spawn_manager.dart';
-import 'package:campus_rush/models/item_model.dart';
-import 'package:campus_rush/models/player_profile.dart';
-import 'package:campus_rush/services/local_storage.dart';
+import 'package:sharif_rush/app/game_app.dart';
+import 'package:sharif_rush/game/sharif_rush_game.dart';
+import 'package:sharif_rush/game/components/collectible.dart';
+import 'package:sharif_rush/game/components/environment.dart';
+import 'package:sharif_rush/game/components/obstacle.dart';
+import 'package:sharif_rush/game/components/player.dart';
+import 'package:sharif_rush/game/systems/collision_manager.dart';
+import 'package:sharif_rush/game/systems/difficulty_manager.dart';
+import 'package:sharif_rush/game/systems/score_manager.dart';
+import 'package:sharif_rush/game/systems/spawn_manager.dart';
+import 'package:sharif_rush/models/item_model.dart';
+import 'package:sharif_rush/models/player_profile.dart';
+import 'package:sharif_rush/services/local_storage.dart';
 
 void main() {
   test('rapid input is bounded and movement takes 160 ms per lane', () {
@@ -86,6 +87,27 @@ void main() {
       }
     }
   });
+  testWidgets('bridge stays above both characters and does not cause damage',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 800);
+    addTearDown(tester.view.reset);
+    final game = SharifRushGame();
+    await tester.pumpWidget(GameWidget(game: game));
+    for (int i = 0; i < 5; i++) {
+      await tester.pump();
+    }
+    final bridge = game.children.whereType<CampusBridge>().single;
+    expect(bridge.priority, greaterThan(game.player.priority));
+    expect(bridge.priority, greaterThan(game.chaser.priority));
+    for (int i = 0; i < 6; i++) {
+      game.update(.25);
+    }
+    expect(game.campus.distance + .24, closeTo(game.player.depth, .01));
+    expect(game.children.whereType<CampusArt>().last, bridge);
+    expect(game.collision.lives, 3);
+    await tester.pumpWidget(const SizedBox());
+  });
   for (final size in [
     const Size(320, 568),
     const Size(430, 932),
@@ -95,7 +117,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = size;
       addTearDown(tester.view.reset);
-      final game = CampusRushGame(random: Random(21));
+      final game = SharifRushGame(random: Random(21));
       await tester.pumpWidget(GameWidget(game: game));
       for (int i = 0; i < 5; i++) {
         await tester.pump();
@@ -133,9 +155,9 @@ void main() {
       }
     }
 
-    CampusRushGame current() => tester
+    SharifRushGame current() => tester
         .widget<GameWidget>(find.byWidgetPredicate((w) => w is GameWidget))
-        .game! as CampusRushGame;
+        .game! as SharifRushGame;
     await tick(15);
     await tester.tap(find.text('Start'));
     await tick(60);

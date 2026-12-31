@@ -19,7 +19,7 @@ class MainMenu extends StatelessWidget {
                     height: .95,
                     letterSpacing: -2),
                 children: [
-              TextSpan(text: 'CAMPUS '),
+              TextSpan(text: 'SHARIF '),
               TextSpan(text: 'RUSH', style: TextStyle(color: gold))
             ]))),
         const SizedBox(height: 4),

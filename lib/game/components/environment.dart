@@ -74,21 +74,53 @@ class Environment extends CampusArt {
       }
       canvas.restore();
     }
-    final y = (h * .205 + shift + 62) % (h * 3) - 62;
-    if (y > h + 25) {
-      canvas.restore();
-      return;
+    canvas.restore();
+  }
+}
+
+class CampusBridge extends CampusArt {
+  CampusBridge(this.environment) {
+    priority = 5;
+  }
+
+  final Environment environment;
+
+  @override
+  void render(Canvas canvas) {
+    final h = viewport.y * 400 / viewport.x;
+    final y = ((.24 + environment.distance + .2) % 3.2 - .2) * h;
+    if (y > h + 40 || y < -90) return;
+    canvas.save();
+    canvas.scale(viewport.x / 400);
+    final shadow = Paint()
+      ..color = const Color(0x80101e32)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+          Rect.fromLTWH(47, y + 7, 312, 54), const Radius.circular(5)),
+      shadow,
+    );
+    for (final x in [46.0, 326.0]) {
+      box(canvas, x + 4, y - 15, 28, 76, const Color(0x65101e32), 5);
+      box(canvas, x, y - 18, 28, 71, ink, 4);
+      box(canvas, x + 3, y - 17, 22, 63, cream, 3);
+      box(canvas, x + 6, y - 16, 16, 58, const Color(0xffbf7148), 2);
     }
-    for (final x in [53.0, 325.0]) {
-      box(canvas, x, y, 22, 57, ink, 3);
-      box(canvas, x + 3, y, 16, 49, cream, 2);
-      box(canvas, x + 6, y, 10, 46, const Color(0xffd98951));
+    box(canvas, 34, y - 24, 332, 58, const Color(0xff0a182e), 6);
+    box(canvas, 34, y - 31, 332, 51, ink, 5);
+    box(canvas, 34, y - 32, 332, 6, gold, 3);
+    box(canvas, 37, y - 26, 326, 3, const Color(0xff54718c));
+    box(canvas, 37, y + 18, 326, 3, const Color(0xff47617b));
+    for (double x = 43; x < 360; x += 18) {
+      box(canvas, x, y + 23, 4, 8, const Color(0xff30445c), 1);
     }
-    box(canvas, 41, y - 22, 318, 46, ink, 6);
-    box(canvas, 41, y - 25, 318, 6, gold, 3);
+    for (final x in [48.0, 352.0]) {
+      dot(canvas, x, y - 3, 5, gold);
+      dot(canvas, x, y - 3, 2, cream);
+    }
     final sign = TextPainter(
         text: const TextSpan(
-            text: 'UNIVERSITY CAMPUS',
+            text: 'SHARIF UNIVERSITY OF TECHNOLOGY',
             style: TextStyle(
                 fontFamily: 'Roboto',
                 color: cream,
@@ -97,7 +129,7 @@ class Environment extends CampusArt {
                 letterSpacing: 1)),
         textDirection: TextDirection.ltr)
       ..layout();
-    sign.paint(canvas, Offset((400 - sign.width) / 2, y - sign.height / 2 + 2));
+    sign.paint(canvas, Offset((400 - sign.width) / 2, y - sign.height / 2 - 3));
     sign.dispose();
     canvas.restore();
   }

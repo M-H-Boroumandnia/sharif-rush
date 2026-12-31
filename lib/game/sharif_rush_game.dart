@@ -11,8 +11,8 @@ import 'systems/difficulty_manager.dart';
 import 'systems/score_manager.dart';
 import 'systems/spawn_manager.dart';
 
-class CampusRushGame extends FlameGame {
-  CampusRushGame(
+class SharifRushGame extends FlameGame {
+  SharifRushGame(
       {this.menu = false,
       PlayerProfile profile = const PlayerProfile(),
       this.onSave,
@@ -45,7 +45,7 @@ class CampusRushGame extends FlameGame {
     }
     player.priority = 2;
     chaser.priority = 2;
-    await addAll([campus, player, chaser]);
+    await addAll([campus, player, chaser, CampusBridge(campus)]);
     if (!menu) _spawn();
   }
 

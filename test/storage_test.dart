@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:campus_rush/models/player_profile.dart';
-import 'package:campus_rush/services/local_storage.dart';
+import 'package:sharif_rush/models/player_profile.dart';
+import 'package:sharif_rush/services/local_storage.dart';
 
 void main() {
   test('profile starts empty and restores both independent totals', () async {
