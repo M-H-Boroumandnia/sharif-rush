@@ -16,7 +16,7 @@ class ScoreManager {
     score = (distance * 100).floor() + coins * 2;
   }
 
-  PlayerProfile get profile => PlayerProfile(
+  PlayerProfile get profile => initial.withTotals(
         bestScore: max(initial.bestScore, score),
         coins: initial.coins + coins,
       );
