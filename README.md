@@ -60,8 +60,6 @@ The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. This cour
 | [lib/models](lib/models) and [lib/services](lib/services) | Character and item definitions, player profile, and local saves |
 | [test](test) | Gameplay, scrolling, interface, shop, and storage tests |
 
-The [report source](docs/README.md) explains lane changes, obstacle spacing, scoring, and local saves.
-
 ## Game assets
 
 The campus, characters, and obstacles are drawn in Flutter Canvas. The game uses no audio files. The Android launcher icon comes from the [Flutter template](https://github.com/flutter/flutter/tree/3.24.4) (BSD-3-Clause). The interface uses [Roboto](https://github.com/googlefonts/roboto) (Apache 2.0) and recolored [Material Icons](https://github.com/google/material-design-icons) by Google under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as distributed with Flutter.
