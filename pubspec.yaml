@@ -1,5 +1,5 @@
-name: sharif_rush
-description: "Sharif Rush campus runner"
+name: campus_rush
+description: "Campus Rush endless runner"
 publish_to: 'none'
 version: 0.1.0
 

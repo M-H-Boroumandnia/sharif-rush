@@ -11,8 +11,8 @@ import 'systems/difficulty_manager.dart';
 import 'systems/score_manager.dart';
 import 'systems/spawn_manager.dart';
 
-class SharifRushGame extends FlameGame {
-  SharifRushGame(
+class CampusRushGame extends FlameGame {
+  CampusRushGame(
       {this.menu = false,
       PlayerProfile profile = const PlayerProfile(),
       this.onSave,

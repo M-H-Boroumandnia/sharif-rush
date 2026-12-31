@@ -88,7 +88,7 @@ class Environment extends CampusArt {
     box(canvas, 41, y - 25, 318, 6, gold, 3);
     final sign = TextPainter(
         text: const TextSpan(
-            text: 'SHARIF UNIVERSITY OF TECHNOLOGY',
+            text: 'UNIVERSITY CAMPUS',
             style: TextStyle(
                 fontFamily: 'Roboto',
                 color: cream,

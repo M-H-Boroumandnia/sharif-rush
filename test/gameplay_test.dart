@@ -3,18 +3,18 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sharif_rush/app/game_app.dart';
-import 'package:sharif_rush/game/sharif_rush_game.dart';
-import 'package:sharif_rush/game/components/collectible.dart';
-import 'package:sharif_rush/game/components/obstacle.dart';
-import 'package:sharif_rush/game/components/player.dart';
-import 'package:sharif_rush/game/systems/collision_manager.dart';
-import 'package:sharif_rush/game/systems/difficulty_manager.dart';
-import 'package:sharif_rush/game/systems/score_manager.dart';
-import 'package:sharif_rush/game/systems/spawn_manager.dart';
-import 'package:sharif_rush/models/item_model.dart';
-import 'package:sharif_rush/models/player_profile.dart';
-import 'package:sharif_rush/services/local_storage.dart';
+import 'package:campus_rush/app/game_app.dart';
+import 'package:campus_rush/game/campus_rush_game.dart';
+import 'package:campus_rush/game/components/collectible.dart';
+import 'package:campus_rush/game/components/obstacle.dart';
+import 'package:campus_rush/game/components/player.dart';
+import 'package:campus_rush/game/systems/collision_manager.dart';
+import 'package:campus_rush/game/systems/difficulty_manager.dart';
+import 'package:campus_rush/game/systems/score_manager.dart';
+import 'package:campus_rush/game/systems/spawn_manager.dart';
+import 'package:campus_rush/models/item_model.dart';
+import 'package:campus_rush/models/player_profile.dart';
+import 'package:campus_rush/services/local_storage.dart';
 
 void main() {
   test('rapid input is bounded and movement takes 160 ms per lane', () {
@@ -86,6 +86,38 @@ void main() {
       }
     }
   });
+  for (final size in [
+    const Size(320, 568),
+    const Size(430, 932),
+    const Size(768, 1024)
+  ]) {
+    testWidgets('follow open lanes for two minutes at $size', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.reset);
+      final game = CampusRushGame(random: Random(21));
+      await tester.pumpWidget(GameWidget(game: game));
+      for (int i = 0; i < 5; i++) {
+        await tester.pump();
+      }
+      expect(game.isLoaded, isTrue);
+      final clock = Random(10);
+      while (game.difficulty.elapsed < 120 && !game.paused) {
+        for (final item in game.objects.whereType<Collectible>()) {
+          if (item.depth >= .27 && item.depth < .52) {
+            game.player.swipe(item.lane.toInt() - game.player.target);
+          }
+        }
+        game.update(.01 + clock.nextDouble() * .04);
+        expect(game.objects.length, lessThanOrEqualTo(6));
+      }
+      expect(game.collision.lives, 3);
+      expect(game.difficulty.speed, DifficultyManager.maxSpeed);
+      expect(game.spawner.rows, greaterThan(85));
+      expect(game.score.coins, greaterThan(1600));
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
   testWidgets('swipe, collect, freeze, die, reload totals and restart',
       (tester) async {
     tester.view.devicePixelRatio = 1;
@@ -101,9 +133,9 @@ void main() {
       }
     }
 
-    SharifRushGame current() => tester
+    CampusRushGame current() => tester
         .widget<GameWidget>(find.byWidgetPredicate((w) => w is GameWidget))
-        .game! as SharifRushGame;
+        .game! as CampusRushGame;
     await tick(15);
     await tester.tap(find.text('Start'));
     await tick(60);

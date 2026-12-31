@@ -2,9 +2,9 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sharif_rush/app/game_app.dart';
-import 'package:sharif_rush/game/overlays/game_over_overlay.dart';
-import 'package:sharif_rush/services/local_storage.dart';
+import 'package:campus_rush/app/game_app.dart';
+import 'package:campus_rush/game/overlays/game_over_overlay.dart';
+import 'package:campus_rush/services/local_storage.dart';
 
 void main() {
   for (final size in [
