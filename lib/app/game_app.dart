@@ -1,8 +1,10 @@
+import 'package:flutter/gestures.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import '../features/menu/main_menu.dart';
 import '../game/components/environment.dart';
 import '../game/overlays/hud_overlay.dart';
+import '../game/overlays/game_over_overlay.dart';
 import '../game/overlays/pause_overlay.dart';
 import '../game/sharif_rush_game.dart';
 import '../services/local_storage.dart';
@@ -15,7 +17,7 @@ class GameApp extends StatefulWidget {
   State<GameApp> createState() => _GameAppState();
 }
 
-enum _Screen { menu, preview, paused }
+enum _Screen { menu, playing, paused, over }
 
 class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   var screen = _Screen.menu;
@@ -39,22 +41,56 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   }
 
   void pause() {
-    if (screen != _Screen.preview) return;
+    if (screen != _Screen.playing) return;
     game.pauseEngine();
+    game.checkpoint();
     setState(() => screen = _Screen.paused);
   }
 
   void resume() {
     game.resumeEngine();
-    setState(() => screen = _Screen.preview);
+    setState(() => screen = _Screen.playing);
   }
 
   void open(_Screen next) {
     setState(() {
-      game = SharifRushGame(menu: next == _Screen.menu);
+      game = SharifRushGame(
+          menu: next == _Screen.menu,
+          profile: widget.storage.read(),
+          onSave: widget.storage.save,
+          onFinish: () {
+            if (mounted) setState(() => screen = _Screen.over);
+          });
       screen = next;
     });
   }
+
+  double drag = 0;
+  bool moved = false;
+
+  Widget playfield() => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        dragStartBehavior: DragStartBehavior.down,
+        onHorizontalDragStart: (_) {
+          drag = 0;
+          moved = false;
+        },
+        onHorizontalDragUpdate: (event) {
+          if (screen != _Screen.playing || moved) return;
+          drag += event.delta.dx;
+          if (drag.abs() >= game.size.x * .045) {
+            game.player.swipe(drag.sign.toInt());
+            moved = true;
+          }
+        },
+        onHorizontalDragEnd: (event) {
+          final speed = event.primaryVelocity ?? 0;
+          if (screen == _Screen.playing && !moved && speed.abs() > 250) {
+            game.player.swipe(speed.sign.toInt());
+          }
+        },
+        child: GameWidget(game: game, key: ObjectKey(game)),
+      );
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -80,18 +116,29 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
           child: Scaffold(
               body: SafeArea(
                   child: Stack(fit: StackFit.expand, children: [
-            GameWidget(game: game, key: ObjectKey(game)),
+            playfield(),
             AnimatedSwitcher(
                 duration: const Duration(milliseconds: 180),
                 child: switch (screen) {
                   _Screen.menu => MainMenu(
                       profile: widget.storage.read(),
-                      start: () => open(_Screen.preview)),
-                  _Screen.preview =>
-                    HudOverlay(score: 0, coins: 0, lives: 3, pause: pause),
+                      start: () => open(_Screen.playing)),
+                  _Screen.playing => ValueListenableBuilder(
+                      valueListenable: game.stats,
+                      builder: (context, state, _) => HudOverlay(
+                          score: state.score,
+                          coins: state.coins,
+                          lives: state.lives,
+                          pause: pause)),
+                  _Screen.over => GameOverOverlay(
+                      score: game.score.score,
+                      best: game.score.profile.bestScore,
+                      coins: game.score.coins,
+                      restart: () => open(_Screen.playing),
+                      menu: () => open(_Screen.menu)),
                   _Screen.paused => PauseOverlay(
                       resume: resume,
-                      restart: () => open(_Screen.preview),
+                      restart: () => open(_Screen.playing),
                       menu: () => open(_Screen.menu)),
                 })
           ]))),
